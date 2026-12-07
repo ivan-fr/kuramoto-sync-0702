@@ -271,12 +271,10 @@ In Theorem~\ref{thm:sq_gap}, the uniform transverse spectral gap at augmented de
   \lambda_\perp \;\ge\; 5 n \Bigl(u - \frac{7}{10}\Bigr).
 \]
 This threshold $u = \frac{7}{10}$ is \emph{exact}. For any integer $k \ge 1$, construct a finite simple graph $G_k$ on $n = 10k$ vertices partitioned into four phase groups:
-\[
-  V_0 = V_{0a} \sqcup V_{0b}\ (|V_{0a}| = |V_{0b}| = k), \quad
-  V_1\ (|V_1| = 3k), \quad
-  V_2 = V_{2a} \sqcup V_{2b}\ (|V_{2a}| = |V_{2b}| = k), \quad
-  V_3\ (|V_3| = 3k).
-\]
+\begin{align*}
+  V_0 &= V_{0a} \sqcup V_{0b}\ (|V_{0a}| = |V_{0b}| = k), & V_1\ (|V_1| &= 3k), \\
+  V_2 &= V_{2a} \sqcup V_{2b}\ (|V_{2a}| = |V_{2b}| = k), & V_3\ (|V_3| &= 3k).
+\end{align*}
 Include all edges between adjacent groups ($\{V_0, V_2\} \leftrightarrow \{V_1, V_3\}$), zero edges between opposite groups ($V_0 \leftrightarrow V_2$ and $V_1 \leftrightarrow V_3$), internal cliques inside each of $V_{0a}, V_{0b}, V_1, V_{2a}, V_{2b}, V_3$, and \emph{zero edges} between $V_{0a}$ and $V_{0b}$ (and between $V_{2a}$ and $V_{2b}$). Then:
 \begin{enumerate}
   \item Every vertex $v \in V_0 \cup V_2$ has degree $(k - 1) + 3k + 3k = 7k - 1$, and every vertex $v \in V_1 \cup V_3$ has degree $(3k - 1) + 2k + 2k = 7k - 1$. Thus $G_k$ is $(7k - 1)$-regular with exact augmented degree $(\deg(v) + 1)/n = \frac{7}{10}$ and density $\delta(G_k)/(n - 1) = (7k - 1)/(10k - 1) \to \frac{7}{10}$.
@@ -299,7 +297,7 @@ The full proof is formalized in Lean~4.36.0 with Mathlib across modular files in
 
 Every certificate check runs inside the pure Lean kernel via \code{decide +kernel} on bit-packed GMP \code{Nat}/\code{Int} representations (zero \code{native_decide}, \code{sorry}, \code{admit}, \code{unsafe}, \code{partial}, or custom axioms). Continuous integration enforces:
 \begin{enumerate}
-  \item Strict \code{#print axioms} verification confirming all $20$ exported theorems in \code{CheckAxioms.lean} depend solely on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+  \item Strict \texttt{\#print axioms} verification confirming all $20$ exported theorems in \code{CheckAxioms.lean} depend solely on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
   \item Independent stdlib-only Python~3.12 exact \code{fractions.Fraction} verification (\code{verifier/verify_702.py}, zero floats in any check, SHA-256 verified) checking all $69$ Far Farkas leaves and all $146{,}771$ Near boxes in roughly $60$ seconds.
   \item Pure $7$-bit ASCII verification and automated Tectonic PDF compilation of this manuscript.
 \end{enumerate}

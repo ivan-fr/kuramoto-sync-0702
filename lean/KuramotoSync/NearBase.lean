@@ -1534,16 +1534,44 @@ theorem exists_nearState {m : ℕ} {np : NearChecker.NearParams}
     have hXb : X1 r * b ≤ (np.M : ℝ) * (np.beta : ℝ) := by nlinarith only [hXM, hb_le, hb_nn, hX1_nn r]
     have hKs := hK_le s
     have hdist : K r + K (r + 3) ≤ 2 * K s + (if s = r ∨ s + 1 = r then 2 * dK else 3 * dK) := by
-      have h0 := abs_le.mp (hbal_dK 0); have h1 := abs_le.mp (hbal_dK 1)
-      have h2 := abs_le.mp (hbal_dK 2); have h3 := abs_le.mp (hbal_dK 3)
-      simp only [Fin.reduceAdd] at h0 h1 h2 h3
       have hdK_nn : 0 ≤ dK := by
         dsimp only [dK]
         have := hSc.hPhi_nn; have := hSc.hh_pos; have := hSc.hOstar_nn
         have := hSc.hbeta_nn; have hM_nn : 0 ≤ (np.M : ℝ) := le_trans (hX1_nn 0) (hX1_M 0)
         positivity
-      fin_cases r <;> fin_cases s <;>
-        simp only [Fin.reduceAdd, Fin.reduceEq, or_self, or_true, true_or, ↓reduceIte] <;> linarith
+      have hstep : ∀ t : Fin 4, K t - K (t + 3) ≤ dK ∧ K (t + 3) - K t ≤ dK := fun t => by
+        have h := abs_le.mp (hbal_dK t); exact ⟨h.2, by linarith [h.1]⟩
+      by_cases hsr : s = r ∨ s + 1 = r
+      · rw [if_pos hsr]
+        rcases hsr with rfl | hsr1
+        · linarith [(hstep s).2, hdK_nn]
+        · have hs_eq : s = r + 3 := by
+            rw [← hsr1, add_assoc, show (1 : Fin 4) + 3 = 0 by decide, add_zero]
+          rw [hs_eq]; linarith [(hstep r).1, hdK_nn]
+      · rw [if_neg hsr]
+        have hcases : s = r + 1 ∨ s = r + 2 := by
+          have h4 : ∀ d : Fin 4, d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 3 := by
+            intro d; rcases d with ⟨v, hv⟩; interval_cases v <;> simp
+          rcases h4 (s - r) with h | h | h | h
+          · exfalso; apply hsr; left; exact sub_eq_zero.mp h
+          · left; rw [← h]; abel
+          · right; rw [← h]; abel
+          · exfalso; apply hsr; right
+            have hs3 : s = r + 3 := by rw [← h]; abel
+            rw [hs3, add_assoc, show (3 : Fin 4) + 1 = 0 by decide, add_zero]
+        rcases hcases with rfl | rfl
+        · have h1 := (hstep (r + 1)).2
+          have h2 := (hstep r).2
+          have hr1 : r + 1 + 3 = r := by
+            rw [add_assoc, show (1 : Fin 4) + 3 = 0 by decide, add_zero]
+          rw [hr1] at h1
+          linarith
+        · have h1 := (hstep (r + 3)).1
+          have h2 := (hstep r).1
+          have hr3 : r + 3 + 3 = r + 2 := by
+            rw [add_assoc, show (3 : Fin 4) + 3 = 2 by decide]
+          rw [hr3] at h1
+          linarith
     split_ifs at hdist ⊢
     · dsimp only [dK] at hdist; linarith only [hd, hdist, hKs, hO, hXb, hSc.hepsOpp_bnd]
     · dsimp only [dK] at hdist; linarith only [hd, hdist, hKs, hO, hXb, hSc.heps4Cut_bnd]
