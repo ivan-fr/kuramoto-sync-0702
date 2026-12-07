@@ -1,6 +1,8 @@
 # Global Synchronization of Dense Kuramoto Networks at Connectivity `0.702`
 
 [![CI](https://github.com/ivan-fr/kuramoto-sync-0702/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/kuramoto-sync-0702/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24942826.svg)](https://doi.org/10.5281/zenodo.24942826)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-blue.svg)](paper/main.pdf)
 
 **Main Results:** For every finite simple graph $G = (V, E)$ on $n \ge 1$ vertices with minimum degree $\delta(G) \ge \frac{702}{1000}(n - 1)$ (indeed, $\delta(G) + 1 \ge \frac{702}{1000}\,n$):
 
