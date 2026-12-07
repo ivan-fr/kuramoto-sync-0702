@@ -1,0 +1,3 @@
+e0d580106e3d75a1efed6e8678355c23e85d1b604b569ce50d0c3bdc1592cff2  verifier/far_cover_702.json
+253cc01aa4c571a4acd829b65e56aef71e0a0f60ccc09547f108c77cd807fea9  verifier/near_cert_702.json
+cef33eb51899a8fc04a08b90d213eb6fadcf01fef754190d48fe277e46545abe  verifier/verify_702.py
